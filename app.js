@@ -107,7 +107,7 @@ new ResizeObserver(([{contentRect:{width,height}}])=>{
 const icon=(k)=>'<img class="icon" alt="" src="/'+k+'.svg">'
 document.querySelectorAll('nav a').forEach((a,i)=>a.insertAdjacentHTML('afterbegin',icon(['house','file-folder','panda','notebook','love-letter','books','telephone'][i])))
 $('.logo').insertAdjacentHTML('afterend','<div class="brand">PERSONAL<br>MEDIA CLUB</div>')
-const tag=(title,href)=>`<a class="wtitle" href="/${href}">✦　${title}<span>↗</span></a>`
+const tag=(title,href)=>`<a class="wtitle" href="/${href}">✦　${title}</a>`
 const pet=()=>make('aside','pocket',tag('Panda cam','pet')+`<a href="/pet"><img src="/nix3.gif" alt="Panda asleep beside a CD player"></a><div class="petbar"><span>♥ ♥ ♥</span> nap time ...</div>`)
 if(section==='home'){
  const hero=$('.hero')
@@ -117,13 +117,13 @@ if(section==='home'){
  $('.intro h3').innerHTML='aka <em>nix</em> from India'
  $('.intro .actions').innerHTML='<a class="shortcut" href="/work"><img src="/file-folder.svg" alt="">My work</a><a class="shortcut" href="/contact"><img src="/love-letter.svg" alt="">Say hi</a>'
  const side=make('div','side','')
- side.append(pet(),make('a','letter',`<span class="postmark">✿</span><b>Dear Nix,</b><br>sign my guestbook ↗`))
+ side.append(pet(),make('a','letter',`<span class="postmark">✿</span><b>Dear Nix,</b><br>sign my guestbook`))
  side.lastChild.href='/guestbook'
  hero.append(side)
  $('.caption').textContent='press play for radio ♡'
- $('.hero').after(make('div','ticker','<strong>✦ ON AIR</strong><a href="/journal/1">Read “Keep a copy” ↗</a><a href="/passport">☆ Collect stamps</a><a href="/burn">◎ Send a mix</a>'))
+ $('.hero').after(make('div','ticker','<strong>✦ ON AIR</strong><a href="/journal/1">Read “Keep a copy”</a><a href="/passport">☆ Collect stamps</a><a href="/burn">◎ Send a mix</a>'))
  $('.row h2').innerHTML='<span>✷</span> Featured releases'
- $('.extras').innerHTML='<div class="notes">'+tag('Open tabs','journal')+'<a href="/journal/2">02　 My first computer ↗</a><a href="/journal/3">03　 Things I keep looking up ↗</a></div>'+pass('radio','Radio','Listening pass','03','headphone')+pass('shelf','My shelf','Library pass','04','books')
+ $('.extras').innerHTML='<div class="notes">'+tag('Open tabs','journal')+'<a href="/journal/2">02　 My first computer</a><a href="/journal/3">03　 Things I keep looking up</a></div>'+pass('radio','Radio','Listening pass','03','headphone')+pass('shelf','My shelf','Library pass','04','books')
  function pass(url,title,use,no,picture){
  return `<a class="admit ${url}" href="/${url}" aria-label="${title}"><div class="stock"><div class="face"><div class="venue">${use}</div><strong>${title}</strong><small>ADMIT ONE</small></div><div class="stub">${icon(picture)}<small>No. ${no}</small></div></div></a>`
  }
