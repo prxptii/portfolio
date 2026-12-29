@@ -221,7 +221,7 @@ if($('.catface'))$('.catface').innerHTML='<svg viewBox="0 0 160 80" width="100%"
 const places=[
  ['Portfolio',[['work','Work','file-folder'],['research','Research','desktop-computer'],['about','About','camera-with-flash'],['contact','Contact','telephone']]],
  ['Personal',[['journal','Journal','notebook'],['shelf','Shelf','books'],['radio','Radio','headphone'],['links','Web ring','globe-with-meridians']]],
- ['Play',[['guestbook','Guestbook','love-letter'],['burn','Send a mix','optical-disk'],['pet','Panda','panda'],['passport','Stamp book','backpack']]]
+ ['Play',[['guestbook','Guestbook','love-letter'],['burn','Send a mix','optical-disk'],['pet','Miso','panda'],['passport','Stamp book','backpack']]]
 ]
 const menu=make('dialog','launcher',('<button aria-label="Close" class=close>'+icon('x')+'</button><h2>Explore NIX³</h2>'+places.map(([label,links])=>'<h3>'+label+'</h3><div>'+links.map(([href,label,img])=>'<a href="/'+href+'">'+icon(img)+label+'</a>').join('')+'</div>').join('')).replaceAll('<img ', '<img loading="lazy" '))
 document.body.append(menu)
@@ -310,7 +310,7 @@ if(section==='contact'){
 if(section==='pet'){
  $('.toy').nextElementSibling.remove()
  $('.toy').outerHTML=`<section class="pandaRoom">
- <div class="petCard"><div class="script">meet my desk buddy</div><h1>Panda no. 03</h1>
+ <div class="petCard"><div class="script">meet my desk buddy</div><h1>Miso</h1>
  <p>The tiny keeper of my CD collection. Loves bamboo, a good game of catch and falling asleep halfway through a record.</p>
  <div class="logbook"><h2>Care diary</h2><div id="care"></div><p id="log"></p></div>
  <a id="take" download>${icon('arrow-down-to-line')} Keep this GIF</a></div>
@@ -383,14 +383,15 @@ if(section==='passport'){
  $('.passport').outerHTML=`<section class="folio"><aside class="collector">
  <div class="script">Nix postal service</div><h1>Stamp book</h1>
  <div class="passcard"><div class="wtitle">Visitor’s pass ${icon('globe-with-meridians')}</div>
- <div class="holder">${icon('panda')}<div><small>ISSUED TO</small><input id="nickname" aria-label="Name on pass" placeholder="Internet traveller" maxlength=20><b>${collected} of 9 collected</b></div></div>
+ <div class="holder">${icon('panda')}<div><small>ISSUED TO</small><input id="nickname" aria-label="Name on pass" placeholder="Internet traveller" maxlength=20><strong class="printName"></strong><b>${collected} of 9 collected</b></div></div>
  <div class="progress">${repeat(9,i=>'<i class="'+(i<collected?'filled':'')+'"></i>')}</div>
  </div>
  <p>${collected===9?'Your set is complete!':'Tap a stamp to visit its page. Come back to see the postmark.'} Your collection stays in this browser.</p>
- <button class="key" onclick="window.print()">${icon('printer')} Print my book</button></aside>
+ <button class="printBook" onclick="window.print()">${icon('printer')} Print my book</button></aside>
  <div class="stampPage"><div class="binder"></div><div class="pageNo">NIX³ COMMEMORATIVES <span>Series 01</span></div>
  <div class="postage">${destinations.map(([url,name,img,c],i)=>`<a href="/${url}" aria-label="${name}, ${stamps.has('/'+url)?'collected':'visit'} ${url}" style="--ink:${c}" class="${stamps.has('/'+url)?'franked':''}"><div><small>NIX³ <b>0${i+1}</b></small>${icon(img)}<strong>${name}</strong></div></a>`).join('')}</div><div class="pageNo">INDIA <span>Personal collection</span></div></div></section>`
  $('#nickname').value=store.passName||''
+ window.addEventListener("beforeprint",()=>$(".printName").textContent=$("#nickname").value.trim() || "Internet traveller")
  $('#nickname').oninput=e=>store.passName=e.target.value
 }
 if(section==='about'){

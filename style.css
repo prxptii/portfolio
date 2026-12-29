@@ -210,18 +210,18 @@ header .brand{white-space:nowrap}
 /* Shared homepage button finishes. Keep sizing local to each control. */
 :is(.explore,.shortcut,.primary,.btn,.key,.navKey:not(.entryWheel *),
 .sites button,#copyBadge,#addTrack,
-#sitePreview a,.essay a,.catalog ~ .line,#mixForm>a){
+#sitePreview a,.essay a,.catalog ~ .line){
  color:#1d3883;border:1px solid #819ad2;border-radius:6px 12px 6px 12px;box-shadow:inset 0 0 0 2px #fff9,0 3px #8296c6,0 5px 4px #48558733;background:linear-gradient(#fff,#deebff 53%,#b5d4ff 54%,#d4e7ff);transition:.2s;
  text-decoration:none;font-family:pixel,monospace;font-weight:400;
  &:is(.btn,.shortcut:last-child,.catalog ~ .line:nth-of-type(even),
- [aria-pressed=true],#copyBadge,#mixForm>a){
+ [aria-pressed=true],#copyBadge){
  background:linear-gradient(white,#ffeaf4 53%,#ffbed6 54%,#ffdcec);border-color:#cd80a1;box-shadow:inset 0 0 0 2px #fff9,0 3px #c884a3,0 5px 4px #67486933
  }
  &:enabled:active, &:any-link:active{transform:translateY(3px)}
  &:focus-visible{outline:3px solid #3155ce;outline-offset:4px}
  &:disabled{opacity:.65}
 }
-main :is(.primary,.btn,.key,#sitePreview a,.essay a,#copyBadge,#addTrack,#mixForm>a,#randomPick){
+main :is(.primary,.btn,.key,#sitePreview a,.essay a,#copyBadge,#addTrack,#randomPick){
  display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
  gap:6px;padding:7px 12px;min-height:44px;max-width:100%;font-size:17px;line-height:1.2;
 }
@@ -236,17 +236,17 @@ main .petKeys button[aria-pressed=true]{outline:2px solid #344eb3;outline-offset
 main :is(.primary,.btn,.key,#sitePreview a,.essay a,#randomPick,.catalog ~ .line):hover{transform:translateY(-3px)}
 main #addTrack{margin:8px 0}
 @media(max-width:700px){
- main :is(.primary,.btn,.key,#sitePreview a,.essay a,#copyBadge,#addTrack,#mixForm>a,#randomPick){font-size:14px;padding:6px 8px;gap:4px}
+ main :is(.primary,.btn,.key,#sitePreview a,.essay a,#copyBadge,#addTrack,#randomPick){font-size:14px;padding:6px 8px;gap:4px}
  main .album :is(.primary,.btn){margin-right:2px}
  main .album :is(.primary,.btn) img{width:17px;height:17px}
 }
 footer .up{padding:6px 9px} .explore img,footer .up img{filter:none}
 
 /* Keep button labels consistent, including the Explore menu and player. */
-body :is(nav a,button,button *, .launcher a,.shortcut,.primary,.btn,.key,.save,.speed a,#sitePreview a,.essay a,.catalog ~ .line,.catalog ~ .line small,#mixForm>a,#take){
+body :is(nav a,button,button *, .launcher a,.shortcut,.primary,.btn,.key,.save,.speed a,#sitePreview a,.essay a,.catalog ~ .line,.catalog ~ .line small,#take){
  font-family:pixel,monospace;
 }
-main :is(.primary,.btn,.key,#sitePreview a,.essay a,#copyBadge,#addTrack,#mixForm>a,#randomPick){
+main :is(.primary,.btn,.key,#sitePreview a,.essay a,#copyBadge,#addTrack,#randomPick){
  font-size:clamp(13px,1.25vw,15px);
 }
 @media(max-width:600px){.petKeys button,.categories button{font-size:12px}}
@@ -493,4 +493,41 @@ body[data-page=shelf] .library :is(button,button *,#selection h2,#selection p,.b
  .library #randomPick{padding:9px 10px}
  .album :is(.sourceDisc,.skipDisc){font-size:14px;gap:5px;padding:6px 9px}
  .album :is(.sourceDisc,.skipDisc) img{width:23px;height:23px}
+}
+
+.mixActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;container-type:inline-size}
+#mixForm .mixActions .mixKey{color:#582a61;margin:0;padding:6px 3px;min-height:46px;font:clamp(13px,4.3cqw,17px) pixel;gap:5px;text-decoration:none;border-radius:13px}
+.mixActions a.mixKey:before{background:conic-gradient(#9ec9ed,#fff,#ba94eb,#fff,#97d8de);box-shadow:0 0 0 1px #9971b4;mask:radial-gradient(transparent 1px,#000 2px)}
+@container(max-width:335px){.mixActions .mixKey:after{display:none}}
+@container(max-width:261px){#mixForm .mixActions .mixKey{flex-direction:column}}
+.collector .printBook{display:inline-flex;align-items:center;gap:10px;background:#234778;color:#fff1c4;border:1px solid #163766;outline:1px dashed #f1d48c;outline-offset:-5px;border-radius:6px 13px 13px 6px;box-shadow:0 3px #efd69f,0 5px #173867;padding:13px 22px;font:17px pixel}
+.printBook img{width:24px}
+.printBook:hover{background:#325b91}
+.printBook:focus-visible{box-shadow:0 0 0 4px #eca949}
+.printBook:active{transform:translateY(3px)}
+.printName{display:none}
+@media print{
+ @page{size:portrait;margin:12mm}
+ body[data-page=passport]{width:100%;margin:0;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body[data-page=passport] :is(header,footer,button,.binder,.collector p,.passcard .wtitle,.holder input,.badges,.tabs,.sky){display:none!important}
+ body[data-page=passport] main{background:white;width:100%;max-width:none;padding:0;margin:0;border:0;box-shadow:none}
+ .folio{display:block;width:100%;max-width:182mm;margin:6mm auto 0;padding:6mm;border:1.2mm double #284e89;break-inside:avoid;background:#fffcf5}
+ .folio .collector{display:grid;grid-template-columns:42% 58%;width:100%;max-width:none;align-items:center}
+ .collector .script{font-size:15pt;align-self:end}
+ .folio .collector h1{font-size:29pt;margin:0;align-self:start}
+ .folio .passcard{grid-area:1/2/3/3;width:100%;margin:0;box-shadow:none;border-width:1px;padding:2mm;transform:none}
+ .passcard .holder{padding:1mm;gap:3mm}
+ .holder img.icon{width:14mm;padding:1mm}
+ .holder small,.holder b{font:9pt dm}
+ .printName{display:block;font:14pt dm;color:#243888;overflow-wrap:anywhere}
+ .folio .progress{margin:1mm}
+ .folio .stampPage{width:100%;max-width:none;background:none;border:0;padding:0;margin:5mm 0 0;transform:none;box-shadow:none}
+ .folio .pageNo{font:10pt pixel;border-block:1px solid #aa977b;padding:2mm 0}
+ .folio .postage{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin:5mm 0}
+ .folio .postage a{padding:1mm;border:1mm dotted #cebd9f;box-shadow:none;transform:none;text-decoration:none}
+ .folio .postage a div{padding:2mm;background:linear-gradient(130deg,white,var(--ink))}
+ .folio .postage small{font-size:10pt}
+ .folio .postage img{width:29mm;height:29mm}
+ .folio .postage strong{font:12pt dm;display:block;min-height:0}
+ .folio .franked:after{font-size:8pt;width:16mm;top:7mm;right:-2mm;border:3px double #9f2858}
 }
