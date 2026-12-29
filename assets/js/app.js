@@ -104,18 +104,18 @@ new ResizeObserver(([{contentRect:{width,height}}])=>{
  })
  meadow.forEach((el,i)=>el.setAttribute('transform',`translate(${i*73%720} ${267+i*i*13%33}) scale(${step} ${step*k})`))
 }).observe(sky)
-const icon=(k)=>'<img class="icon" alt="" src="/'+k+'.svg">'
+const icon=(k)=>'<img class="icon" alt="" src="/assets/icons/'+k+'.svg">'
 document.querySelectorAll('nav a').forEach((a,i)=>a.insertAdjacentHTML('afterbegin',icon(['house','file-folder','panda','notebook','love-letter','books','telephone'][i])))
 $('.logo').insertAdjacentHTML('afterend','<div class="brand">PERSONAL<br>MEDIA CLUB</div>')
 const tag=(title,href)=>`<a class="wtitle" href="/${href}">✦　${title}</a>`
-const pet=()=>make('aside','pocket',tag('Panda cam','pet')+`<a href="/pet"><img src="/nix3.gif" alt="Panda asleep beside a CD player"></a><div class="petbar"><span>♥ ♥ ♥</span> nap time ...</div>`)
+const pet=()=>make('aside','pocket',tag('Panda cam','pet')+`<a href="/pet"><img src="/assets/animations/nix3.gif" alt="Panda asleep beside a CD player"></a><div class="petbar"><span>♥ ♥ ♥</span> nap time ...</div>`)
 if(section==='home'){
  const hero=$('.hero')
  $('.intro').prepend(make('a','wtitle','✦　Profile.exe <span>♡</span>'))
  $('.intro a').href='/about'
  $('.intro p').textContent='CS student, creative coder & collector of little things. I build software, games and interactive experiences.'
  $('.intro h3').innerHTML='aka <em>nix</em> from India'
- $('.intro .actions').innerHTML='<a class="shortcut" href="/work"><img src="/file-folder.svg" alt="">My work</a><a class="shortcut" href="/contact"><img src="/love-letter.svg" alt="">Say hi</a>'
+ $('.intro .actions').innerHTML='<a class="shortcut" href="/work"><img src="/assets/icons/file-folder.svg" alt="">My work</a><a class="shortcut" href="/contact"><img src="/assets/icons/love-letter.svg" alt="">Say hi</a>'
  const side=make('div','side','')
  side.append(pet(),make('a','letter',`<span class="postmark">✿</span><b>Dear Nix,</b><br>sign my guestbook`))
  side.lastChild.href='/guestbook'
@@ -132,13 +132,13 @@ const drawings=[
 `<g fill="none" stroke="#ffecae" stroke-width="1">${repeat(32,i=>`<ellipse cx="150" cy="215" rx="34" ry="90" transform="rotate(${i*11.25} 150 215)"/>`)}</g><circle cx="150" cy="215" r="26" fill="#ffd671"/>`,
 `<g transform="rotate(-20 150 190)"><circle fill="#ffa6d5" cx="150" cy="196" r="67"/>${repeat(8,i=>`<ellipse fill="none" stroke="#ffed94" stroke-width="1.7" cx="150" cy="200" rx="${110+i*4}" ry="${11+i*2}"/>`)}<path fill="#ffa6d5" d="M83 196a67 67 0 0 1 134 0Z"/><circle fill="#fff8d2" cx="125" cy="163" r="11"/></g>`,
 `<path fill="#ff90af" stroke="#263f89" stroke-width="4" d="M78 240v-97l42 19q30-12 60 0l42-19v97q-72 49-144 0Z"/><g fill="#243e8b"><ellipse cx="114" cy="202" rx="7" ry="12"/><ellipse cx="186" cy="202" rx="7" ry="12"/><path d="M142 210h16l-8 8Z"/></g>`,
-`<g transform="rotate(-10 150 185)"><image href="/envelope.svg" x="42" y="83" width="199" height="199"/><g stroke="#253999" stroke-width="8" stroke-linecap="round"><path d="M224 216l38 39"/><circle cx="196" cy="188" r="41" fill="#adfaff" fill-opacity=".84"/><path d="M178 187l13 13 23-26" fill="none"/></g></g><image href="/sparkles.svg" width="58" height="58" x="208" y="86"/>`,
-`<g fill="none" stroke="#7952ab" stroke-width="2">${repeat(3,j=>`<ellipse cx="150" cy="179" rx="138" ry="44" transform="rotate(${j*25-25} 150 179)"/>`)}</g><image href="/butterfly.svg" x="74" y="104" width="152" height="152"/><image href="/sparkles.svg" width="52" height="52" x="220" y="93"/>`]
+`<g transform="rotate(-10 150 185)"><image href="/assets/icons/envelope.svg" x="42" y="83" width="199" height="199"/><g stroke="#253999" stroke-width="8" stroke-linecap="round"><path d="M224 216l38 39"/><circle cx="196" cy="188" r="41" fill="#adfaff" fill-opacity=".84"/><path d="M178 187l13 13 23-26" fill="none"/></g></g><image href="/assets/icons/sparkles.svg" width="58" height="58" x="208" y="86"/>`,
+`<g fill="none" stroke="#7952ab" stroke-width="2">${repeat(3,j=>`<ellipse cx="150" cy="179" rx="138" ry="44" transform="rotate(${j*25-25} 150 179)"/>`)}</g><image href="/assets/icons/butterfly.svg" x="74" y="104" width="152" height="152"/><image href="/assets/icons/sparkles.svg" width="52" height="52" x="220" y="93"/>`]
 document.querySelectorAll('.art').forEach(el=>{
  const i=Number(el.classList[1][1])
  if(i>=3){
   const mark=i===3?'envelope':'butterfly'
-  el.closest('.flip').querySelector('.disc').innerHTML='<img class="discMark" alt="" src="/'+mark+'.svg">'
+  el.closest('.flip').querySelector('.disc').innerHTML='<img class="discMark" alt="" src="/assets/icons/'+mark+'.svg">'
  }
  const title=el.lastChild.textContent
  el.lastChild.remove()
@@ -150,7 +150,7 @@ if(section!=='home'){
  const tabs=make('div','tabs','<a href="/">◀　HOME</a>　'+(section==='burn'?'Mixtapes':section).toUpperCase()+'　　✦<a href="/passport">★　'+[...stamps].filter(s=>['/about','/journal','/research','/work','/pet','/radio','/shelf','/guestbook','/burn'].includes(s)).length+' of 9 stamps</a>')
  $('main').prepend(tabs)
 }
-const camera=`<div class="digicam"><div class="viewfinder"><img src="/nix3.gif" alt="Panda cam"><small>● REC　　03</small></div><div><b>NIX³</b><div class="dial">OK</div>◉　▣</div></div>`
+const camera=`<div class="digicam"><div class="viewfinder"><img src="/assets/animations/nix3.gif" alt="Panda cam"><small>● REC　　03</small></div><div><b>NIX³</b><div class="dial">OK</div>◉　▣</div></div>`
 const seal=`<div class="roundseal">NIX³　★<br>PERSONAL<br> MEDIA</div>`
 const sticker=(what)=>make('div','cutout',what)
 
@@ -240,7 +240,7 @@ function decorate(root){
  if(!/[★✧✷✦♥♡✿☆↗→←↓♫◎∞◀◉▶✈▥]/u.test(node.data))continue
  const frag=document.createDocumentFragment()
  for(const char of node.data.replaceAll('︎','')){
- if(symbols[char]){const img=new Image();img.alt='';img.className='inlineArt';img.src='/'+symbols[char]+'.svg';frag.append(img)}
+ if(symbols[char]){const img=new Image();img.alt='';img.className='inlineArt';img.src='/assets/icons/'+symbols[char]+'.svg';frag.append(img)}
  else frag.append(char)
  }
  node.replaceWith(frag);frag.normalize()
@@ -283,7 +283,7 @@ if(section==='contact'){
  <div class="postHead"><div><small>AIR MAIL</small><strong>Prapti</strong></div>
  <div class="postMark">INDIA<time id="indiaTime"></time>LOCAL</div>
  <div class="letterStamp">${icon('love-letter')}</div></div>
- <img class="pandaPost" src="/nix3.gif" alt="Panda asleep beside a spinning CD">
+ <img class="pandaPost" src="/assets/animations/nix3.gif" alt="Panda asleep beside a spinning CD">
  <div class="postLinks">
  ${links.map(([im,label,href])=>`<a href="${href}">${icon(im)}${label}</a>`).join('')}
  <a class="vcf" download="Prapti.vcf" href="data:text/vcard;charset=utf-8,${encodeURIComponent(['BEGIN:VCARD','VERSION:3.0','N:;Prapti;;;','FN:Prapti','EMAIL:'+email,'URL:https://prapti.tech','END:VCARD',''].join('\r\n'))}">${icon('arrow-down-to-line')} Save contact</a>
@@ -317,10 +317,10 @@ if(section==='pet'){
  <div class="pocketPet"><div class="petBrand">NIX³ <small>POCKET PET</small></div>
  <div class="glass"><img id="scene" alt=""><p id="mood" role=status></p></div>
  <div class="petKeys">${['Feed','Play','Sleep'].map((name,i)=>`<button>${icon(['seedling','game-die','crescent-moon'][i])}${name}</button>`).join('')}</div>
- <div class="grille"></div><img class="petCharm" alt="" src="/pink-heart.svg"></div></section>`
+ <div class="grille"></div><img class="petCharm" alt="" src="/assets/icons/pink-heart.svg"></div></section>`
  const keys=document.querySelectorAll('.petKeys button')
  function activity(i,click){
- const src=['/feed.gif','/play.gif','/nix3.gif'][i]
+ const src=['/assets/animations/feed.gif','/assets/animations/play.gif','/assets/animations/nix3.gif'][i]
  $('#scene').src=src
  $('#scene').alt=['Panda munching on bamboo','Panda leaping to catch a ball','Panda asleep by a spinning CD'][i]
  $('#mood').textContent=['Crunch, crunch… one more?','Again! Throw it higher!','Shhh… the record is still spinning.'][i]
@@ -344,7 +344,7 @@ if(section==='shelf'){
  ['Roguelike puzzle','Genealogy mystery','Narrative exploration','Border inspection sim'],
  ['Sports','Psychological thriller','Romantic comedy','Dark fantasy']]
  groups[1].name='Games'
- const cover=(g,i)=>'/covers/'+g+i+(g===0&&i===4?'.png':'.jpg')
+ const cover=(g,i)=>'/assets/covers/'+g+i+(g===0&&i===4?'.png':'.jpg')
  const palette=[['#aaa4ef','#ffe1eb'],['#7debca','#ffc8dd'],['#28354f','#d1d7ff'],['#bda2f5','#f1ff91'],['#fa879e','#fff0bc']]
  $('.stack').previousElementSibling.remove()
  $('.stack').previousElementSibling.remove()
@@ -535,7 +535,7 @@ const fx={}
 let enabled=store.audioEnabled==='yes'
 function cue(name){
  if(!enabled)return
- const effect=fx[name]??=new Audio('/audio/'+name+'.mp3')
+ const effect=fx[name]??=new Audio('/assets/audio/'+name+'.mp3')
  effect.volume=name==='spin'?.19:.32
  effect.currentTime=0
  effect.play().catch(()=>{})
@@ -587,7 +587,7 @@ if($('#lcd')){
   disc.style.animationPlayState=music.paused?'paused':'running'
   songs.forEach((b,i)=>{
    b.setAttribute('aria-pressed',i===current)
-   b.lastElementChild.src=i===current&&!music.paused?'/pause.svg':'/play.svg'
+   b.lastElementChild.src=i===current&&!music.paused?'/assets/icons/pause.svg':'/assets/icons/play.svg'
   })
   caption.textContent=music.paused?'press play for radio':album[current][0]
   cancelAnimationFrame(raf)
@@ -596,11 +596,11 @@ if($('#lcd')){
  function choose(i){
   current=(i+album.length)%album.length;sessionStorage.song=current
   const [title,desc,img,hue]=album[current]
-  music.src='/audio/0'+(current+1)+'.mp3';seek.value=0
+  music.src='/assets/audio/0'+(current+1)+'.mp3';seek.value=0
   lcd.innerHTML='<span>CD 0'+(current+1)+'　<b>0:00</b></span><div>'+title+'</div>'
   lcd.append(bars)
   disc.style.filter='hue-rotate('+hue+'deg)'
-  let badge=disc.querySelector(".albumBadge");if(!badge){badge=make("img","albumBadge","");badge.alt="";disc.append(badge)}badge.src="/"+img+".svg"
+  let badge=disc.querySelector(".albumBadge");if(!badge){badge=make("img","albumBadge","");badge.alt="";disc.append(badge)}badge.src="/assets/icons/"+img+".svg"
   disc.querySelectorAll('text')[1].textContent='no. 0'+(current+1)
   $('.charm').innerHTML=icon(img)
   sync()
