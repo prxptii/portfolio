@@ -263,7 +263,7 @@ if($('.post')){
 // Keep the launcher in the header. The footer returns to the top.
 $('.directory').remove()
 const visitCounter=$('#count')
-$('footer').innerHTML='<a href="/" class="miniLogo" aria-label="NIX³ home">NIX³</a><span id="count"></span><button class="up">Back to top '+icon('arrow-right')+'</button>'
+$('footer').innerHTML='<a href="/" class="miniLogo" aria-label="NIX³ home">NIX³</a><span id="count"></span><button class="up" aria-label="Back to top"><span>Back to top</span> '+icon('arrow-right')+'</button>'
 $('#count').replaceWith(visitCounter)
 const footerLogo=$('header .logo').cloneNode(true)
 footerLogo.setAttribute('aria-label','NIX³ home')
