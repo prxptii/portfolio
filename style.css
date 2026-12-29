@@ -375,7 +375,7 @@ body .notebook .turn a[href]:is(:hover,:focus-visible){text-decoration:underline
 footer{gap:clamp(6px,1.4vw,18px);padding:8px 12px;background:linear-gradient(#fff,#edf3ff 55%,#dde7fa);border:1px solid #91a9d7;box-shadow:inset 0 0 0 2px #fff9,0 3px #829ac6,0 6px 12px #20326d26;border-radius:26px}
 footer .miniLogo{display:flex;align-items:center;gap:6px;font:24px pixel;letter-spacing:-1px}
 footer .motto{font:14px dm}
-footer #count{background:#233967;color:#cef6ff;border:1px solid #516891;border-radius:7px;box-shadow:inset 0 2px 4px #091934,0 1px white;padding:6px 9px;white-space:nowrap}
+footer #count{color:#193275;white-space:nowrap}
 footer .up{background:linear-gradient(#fff,#f6f9ff 47%,#d7e2f8);border:1px solid #93a7cf;box-shadow:0 2px #879ac1,inset 0 0 0 2px #fff9;border-radius:24px;padding:4px 5px 4px 12px;min-height:40px;white-space:nowrap}
 footer #count[hidden]+.up{margin-left:auto}
 footer .up img{width:28px;padding:5px;border-radius:50%;background:#ffcee0;box-shadow:inset -1px 0 3px #cc7799}
@@ -392,7 +392,7 @@ footer .up:focus-visible,.draft button:focus-visible{outline:3px solid #2846ae;o
 @media(max-width:490px){
  footer{padding:6px;gap:5px}
  footer .miniLogo{font-size:18px}
- footer #count{font-size:12px;padding:6px}
+ footer #count{font-size:13px}
  footer .up{font-size:12px;padding-left:7px}
  .draft .send{padding:8px;justify-content:center}
  .draft .send button{width:100%;font-size:13px;padding-inline:3px}
@@ -451,7 +451,7 @@ body[data-page=contact] .draft,body[data-page=contact] .draft *{font-family:dm,s
 @media(max-width:380px){
  body footer .logo{font-size:22px;margin:0 12px 0 4px}
  footer .logo .inlineArt{width:14px;height:14px}
- footer #count{font-size:11px;padding:5px 3px}
+ footer #count{font-size:12px}
 }
 
 /* Airmail stamp, disc skip key and recording switches */
