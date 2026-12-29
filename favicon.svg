@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#fbeea0"/>
-  <g fill="none" stroke="#241a1d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" transform="translate(6 4) scale(.82)">
-    <path fill="#ffc2d4" d="M8 32 C8 4 56 4 56 32 Z"/>
-    <path d="M16 32 q-5 9 0 17 t0 17 M28 32 q-5 11 0 19 t0 15 M40 32 q5 11 0 19 t0 15 M50 32 q5 9 0 17 t0 15"/>
-  </g>
-  <circle cx="25.7" cy="21.2" r="2.4" fill="#241a1d"/><circle cx="38.8" cy="21.2" r="2.4" fill="#241a1d"/>
+ <title>NIX³ pastel CD</title>
+ <g stroke="#20326d" stroke-width="4" stroke-linejoin="round">
+  <circle cx="30" cy="34" r="28" fill="#b2eaff"/>
+  <path fill="#ffafd4" stroke="none" d="M30 34 6 24A26 26 0 0 1 25 8ZM30 34 54 44A26 26 0 0 1 35 60Z"/>
+  <path fill="#fffdf6" stroke="none" d="M30 34 11 16 17 11ZM30 34 49 52 43 57Z"/>
+  <circle cx="30" cy="34" r="9" fill="#fffdf6"/>
+  <path fill="#ffe673" stroke-width="3" d="M49 2Q51 14 62 16Q51 18 49 30Q46 18 35 16Q46 14 49 2Z"/>
+ </g>
 </svg>
