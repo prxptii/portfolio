@@ -141,7 +141,7 @@ const seal=`<div class="roundseal">NIX³　★<br>PERSONAL<br> MEDIA</div>`
 const sticker=(what)=>make('div','cutout',what)
 
 if(section==='work'&&$('.album')){
- for(const link of document.querySelectorAll(".album .primary,.album .skipDisc")){link.textContent=link.textContent.replace(/[↗→]/g,"").trim();link.insertAdjacentHTML("afterbegin",link.matches(".primary")?icon("file-folder"):icon("optical-disk"))}
+ for(const link of document.querySelectorAll(".album .sourceDisc,.album .skipDisc")){link.textContent=link.textContent.replace(/[↗→]/g,"").trim();link.insertAdjacentHTML("afterbegin",link.matches(".sourceDisc")?icon("file-folder"):icon("optical-disk"))}
  const ix=Number($('.art').classList[1][1])
  $('.album').dataset.disc=ix
 }
