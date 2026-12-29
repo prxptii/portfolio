@@ -251,6 +251,9 @@ $('.directory').remove()
 const visitCounter=$('#count')
 $('footer').innerHTML='<a href="/" class="miniLogo" aria-label="NIX³ home">NIX³</a><span class="motto">Made on the internet. Made to be kept.</span><span id="count"></span><button class="up">Back to top '+icon('arrow-right')+'</button>'
 $('#count').replaceWith(visitCounter)
+const footerLogo=$('header .logo').cloneNode(true)
+footerLogo.setAttribute('aria-label','NIX³ home')
+$('footer .miniLogo').replaceWith(footerLogo)
 $('.up').onclick=()=>{window.scrollTo(0,0);$('.logo').focus({preventScroll:true})}
 if(section==='contact'){
  const email='praptiikalia@gmail.com'
@@ -261,26 +264,23 @@ if(section==='contact'){
  ['love-letter','Guestbook','/guestbook']
  ]
  $('.spread').outerHTML=`<section class="mailroom">
- <div class="writer"><div class="script">a note to nix ${icon('love-letter')}</div>
- <h1>Let’s talk.</h1>
- <p>Have a role in mind, a project to build together, or a really good flip phone recommendation?</p>
+ <div class="mailIntro"><h1>Let’s talk.</h1><p>Tell me about a role, a project you’d like to build together, or your favorite flip phone.</p></div>
+ <aside class="airNote">
+ <div class="postHead"><div><small>AIR MAIL</small><strong>Prapti</strong></div>
+ <div class="postMark">INDIA<time id="indiaTime"></time>LOCAL</div>
+ <div class="letterStamp">${icon('love-letter')}</div></div>
+ <img class="pandaPost" src="/nix3.gif" alt="Panda asleep beside a spinning CD">
+ <div class="postLinks">
+ ${links.map(([im,label,href])=>`<a href="${href}">${icon(im)}${label}</a>`).join('')}
+ <a class="vcf" download="Prapti.vcf" href="data:text/vcard;charset=utf-8,${encodeURIComponent(['BEGIN:VCARD','VERSION:3.0','N:;Prapti;;;','FN:Prapti','EMAIL:'+email,'URL:https://prapti.tech','END:VCARD',''].join('\r\n'))}">${icon('arrow-down-to-line')} Save contact</a>
+ </div></aside>
  <form class="draft">
  <div class="wtitle">${icon('envelope')} New message</div>
  <div class="draftRow">To <a href="mailto:${email}">${email}</a><button id="copyMail" aria-live="polite" type="button">Copy</button></div>
- <label class="draftRow">Subject<input id="subject" placeholder="Topic…" maxlength="98"></label>
- <textarea aria-label="Your message" maxlength="720" rows="4" placeholder="Hey Prapti,"></textarea>
+ <label class="draftRow">Subject<input id="subject" placeholder="What’s on your mind?" maxlength="98"></label>
+ <textarea aria-label="Your message" maxlength="720" rows="7" placeholder="Hey Prapti,"></textarea>
  <div class="send"><button class="mailLaunch">Open email app ${icon('arrow-up-right')}</button><small>Review and send there.</small></div>
- </form></div>
- <div class="dual">
- <div class="shell"><div class="lcd profileLCD">
- <div class="dsStatus"><time id="indiaTime"></time><i aria-hidden="true"></i></div>
- ${icon('panda')}<strong>Prapti</strong><small>India</small></div>
- <div class="dsTrim" aria-hidden="true"><i></i>NIX³</div></div>
- <div class="joint" aria-hidden="true"></div>
- <div class="shell"><div class="lcd menuLCD">
- ${links.map(([im,label,href])=>`<a href="${href}">${icon(im)}${label}</a>`).join('')}
- <a class="save" download="Prapti.vcf" href="data:text/vcard;charset=utf-8,${encodeURIComponent(['BEGIN:VCARD','VERSION:3.0','N:;Prapti;;;','FN:Prapti','EMAIL:'+email,'URL:https://prapti.tech','END:VCARD',''].join('\r\n'))}">${icon('arrow-down-to-line')} Save contact</a>
- </div><div class="dsTrim" aria-hidden="true"><b></b><b></b><b></b><b></b></div></div></div></section>`
+ </form></section>`
  const indiaClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})
  const updateClock=()=>$('#indiaTime').textContent=indiaClock.format(new Date())
  updateClock()
