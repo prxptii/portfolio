@@ -16,10 +16,24 @@ function readResult(r){
  return r.json()
 }
 const post=(url,data)=>rpc(url==='/guestbook'?'card':'mix',data)
-rpc('visits',{first:!sessionStorage.seen}).then(readResult).then(({n})=>{
- sessionStorage.seen=1
- $('#count').textContent='VISITS '+String(n).padStart(6,'0')
-}).catch(()=>$('#count').hidden=true)
+async function showVisits(){
+ const counter=$('#count')
+ counter.textContent='VISITS …'
+ let first=false
+ try{first=!sessionStorage.seen}catch{}
+ for(const increment of first?[true,false]:[false]){
+  try{
+   const {n}=await rpc('visits',{first:increment}).then(readResult)
+   if(!Number.isSafeInteger(n))continue
+   counter.textContent='VISITS '+String(n).padStart(6,'0')
+   if(increment){try{sessionStorage.seen=1}catch{}}
+   return
+  }catch{}
+ }
+ counter.textContent='VISITS —'
+ counter.title='Visit count temporarily unavailable'
+}
+showVisits()
 if($('.post')){
  const wall=$('.mail'),status=$('.post [role=status]')
  rpc('cards').then(readResult).then(cards=>{
