@@ -3,7 +3,7 @@ function clock(){$('time').textContent=new Date().toLocaleTimeString('en-GB',{ti
 clock();setInterval(clock,10000)
 const path=location.pathname.replace(/(?:index\.html)?\/$/,'')||'/'
 for(const a of document.querySelectorAll('nav a'))a.classList.toggle('active',a.pathname==='/'?path==='/':path.startsWith(a.pathname))
-const service={url:'',publishableKey:''}
+const service={url:'https://bmorcburlsnlvpsvwuiy.supabase.co',publishableKey:'sb_publishable_VqM25mfoId3IYjM-aOxqIw_gwCr1dug'}
 async function rpc(op,payload={}){
  if(!service.url||!service.publishableKey)throw Error('Database unavailable')
  return fetch(service.url+'/rest/v1/rpc/nix_site',{
