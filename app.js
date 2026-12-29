@@ -413,6 +413,7 @@ if(section==='about'){
  showPhoto(0)
 }
 if(section==='links'){
+ const badgeHTML='<a href="https://prapti.tech/"><img src="https://prapti.tech/nix3-88x31.gif" width="88" height="31" alt="NIX³ — Prapti" style="display:block;image-rendering:pixelated"></a>'
  const sites=[
  ['Neocities','https://neocities.org/browse','house','Browse personal homepages, pixel shrines and sites built by hand.'],
  ['ooh.directory','https://ooh.directory/','open-book','A directory of independent blogs. Pick a subject and follow someone’s curiosity.'],
@@ -423,7 +424,7 @@ if(section==='links'){
  <div class="browserBox"><div class="wtitle">${icon('globe-with-meridians')} Nix Navigator <span id="freq"></span></div>
  <div class="toolbar">${navKey('prevSite','Previous site','arrow-left')}${navKey('nextSite','Next site','arrow-right')}<span id="address"></span>${navKey('roll','Surprise me','shuffle')}</div>
  <div class="surf"><div class="sites">${sites.map(([name,,img])=>`<button>${icon(img)}${name}</button>`).join('')}</div><article id="sitePreview" aria-live=polite></article></div></div>
- <div class="swap"><a class="tinyButton" href="/">${icon('panda')} NIX³</a> <span>Put my button on your site</span><button id="copyBadge">Copy HTML</button></div></section>`
+ <div class="swap">${badgeHTML} <span>Put my button on your site</span><button id="copyBadge">Copy HTML</button></div></section>`
  let current=0
  function tune(i){
  current=(i+sites.length)%sites.length
@@ -437,7 +438,7 @@ if(section==='links'){
  $('#prevSite').onclick=()=>tune(current-1);$('#nextSite').onclick=()=>tune(current+1)
  $('#roll').onclick=()=>tune(current+1+Math.floor(Math.random()*(sites.length-1)))
  $('#copyBadge').onclick=async()=>{
- const html='<a href="https://prapti.tech/" style="display:inline-block;width:88px;text-align:center;font:bold italic 20px/31px Georgia;background:linear-gradient(#fff,#ffc8ef);box-shadow:inset 0 0 0 2px #506bc9;color:#2439a1">NIX³</a>'
+ const html=badgeHTML
  try{await navigator.clipboard.writeText(html);$('#copyBadge').textContent='Copied!'}catch{const t=make('textarea','snippet','');t.value=html;$('.swap').append(t);t.select()}
  }
  tune(0)
