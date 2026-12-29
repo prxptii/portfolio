@@ -497,11 +497,10 @@ body[data-page=shelf] .library :is(button,button *,#selection h2,#selection p,.b
 
 .mixActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;container-type:inline-size}
 #mixForm .mixActions .mixKey{color:#582a61;margin:0;padding:6px 3px;min-height:46px;font:clamp(13px,4.3cqw,17px) pixel;gap:5px;text-decoration:none;border-radius:13px}
-.mixActions a.mixKey:before{background:conic-gradient(#9ec9ed,#fff,#ba94eb,#fff,#97d8de);box-shadow:0 0 0 1px #9971b4;mask:radial-gradient(transparent 1px,#000 2px)}
-@container(max-width:335px){.mixActions .mixKey:after{display:none}}
-@container(max-width:261px){#mixForm .mixActions .mixKey{flex-direction:column}}
+.mixActions .mixKey::before,.mixActions .mixKey::after{content:none}
+.stampPage .pageNo:last-child{justify-content:flex-end}
 .collector .printBook{display:inline-flex;align-items:center;gap:10px;background:#234778;color:#fff1c4;border:1px solid #163766;outline:1px dashed #f1d48c;outline-offset:-5px;border-radius:6px 13px 13px 6px;box-shadow:0 3px #efd69f,0 5px #173867;padding:13px 22px;font:17px pixel}
-.printBook img{width:24px}
+.printBook img{width:24px;filter:brightness(0) invert(1)}
 .printBook:hover{background:#325b91}
 .printBook:focus-visible{box-shadow:0 0 0 4px #eca949}
 .printBook:active{transform:translateY(3px)}

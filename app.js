@@ -389,7 +389,7 @@ if(section==='passport'){
  <p>${collected===9?'Your set is complete!':'Tap a stamp to visit its page. Come back to see the postmark.'} Your collection stays in this browser.</p>
  <button class="printBook" onclick="window.print()">${icon('printer')} Print my book</button></aside>
  <div class="stampPage"><div class="binder"></div><div class="pageNo">NIX³ COMMEMORATIVES <span>Series 01</span></div>
- <div class="postage">${destinations.map(([url,name,img,c],i)=>`<a href="/${url}" aria-label="${name}, ${stamps.has('/'+url)?'collected':'visit'} ${url}" style="--ink:${c}" class="${stamps.has('/'+url)?'franked':''}"><div><small>NIX³ <b>0${i+1}</b></small>${icon(img)}<strong>${name}</strong></div></a>`).join('')}</div><div class="pageNo">INDIA <span>Personal collection</span></div></div></section>`
+ <div class="postage">${destinations.map(([url,name,img,c],i)=>`<a href="/${url}" aria-label="${name}, ${stamps.has('/'+url)?'collected':'visit'} ${url}" style="--ink:${c}" class="${stamps.has('/'+url)?'franked':''}"><div><small>NIX³ <b>0${i+1}</b></small>${icon(img)}<strong>${name}</strong></div></a>`).join('')}</div><div class="pageNo"><span>Personal collection</span></div></div></section>`
  $('#nickname').value=store.passName||''
  window.addEventListener("beforeprint",()=>$(".printName").textContent=$("#nickname").value.trim() || "Internet traveller")
  $('#nickname').oninput=e=>store.passName=e.target.value
