@@ -455,19 +455,19 @@ body[data-page=contact] .draft,body[data-page=contact] .draft *{font-family:dm,s
 }
 
 /* Airmail stamp, disc skip key and recording switches */
-.postStamp,.sourceDisc,.skipDisc,.mixKey{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;gap:9px;min-height:44px;max-width:100%;text-decoration:none;transition:transform .15s}
+.postStamp,.sourceDisc,.skipDisc,.mixDisc,.mixKey{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;gap:9px;min-height:44px;max-width:100%;text-decoration:none;transition:transform .15s}
 body[data-page=guestbook] .post .postStamp{font:bold 19px hand;color:#822849;background:#ffced7;border:4px dotted #fff8df;border-radius:3px;outline:1px dashed #cc6781;outline-offset:-7px;padding:9px 18px;box-shadow:1px 3px 4px #79443730;transform:rotate(-2deg);margin:6px}
 .postStamp img{width:25px}
-.album :is(.sourceDisc,.skipDisc){margin:5px 0 8px;padding:6px 15px 6px 8px;font:16px pixel;color:#172859;border:1px solid #737f9f;border-radius:30px;background:linear-gradient(#fff,#e7ebf6 47%,#b6bfd6 52%,#f6f9ff);box-shadow:inset 0 0 0 2px #fffd,0 3px #737f9f,0 5px 5px #20244936}
-.sourceDisc img,.skipDisc img{width:29px;height:29px}
+:is(.album,.mixShelf) :is(.sourceDisc,.skipDisc,.mixDisc){margin:5px 0 8px;padding:6px 15px 6px 8px;font:16px pixel;color:#172859;border:1px solid #737f9f;border-radius:30px;background:linear-gradient(#fff,#e7ebf6 47%,#b6bfd6 52%,#f6f9ff);box-shadow:inset 0 0 0 2px #fffd,0 3px #737f9f,0 5px 5px #20244936}
+.sourceDisc img,.skipDisc img,.mixDisc img{width:29px;height:29px}
 .skipDisc:after{content:"";width:14px;height:12px;background:currentColor;clip-path:polygon(0 0,77% 50%,77% 0,100% 0,100% 100%,77% 100%,77% 50%,0 100%)}
 main .mixKey{font:16px pixel;color:#582a61;background:linear-gradient(#fff8fd,#ffd7e7 55%,#f1ccf8);border:1px solid #c381ac;box-shadow:inset 0 0 0 3px #fff9,0 3px #bb87ad,0 6px 8px #82458522;border-radius:14px;padding:9px 15px;margin:6px 5px 10px}
 .mixKey:before{content:"";width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffdfce,#ff4568 43%,#c5164a);box-shadow:0 0 0 2px white,0 0 6px #ff7396}
 .mixKey:after{content:"";background:repeating-linear-gradient(90deg,#bf80ad 0 1px,#ffeffb 1px 3px);width:10px;height:16px}
 .mixKey:disabled{opacity:.65;cursor:wait}
-main :is(.mixKey,.postStamp,.sourceDisc,.skipDisc):hover{transform:translateY(-2px);filter:brightness(1.06)}
-main :is(.mixKey,.postStamp,.sourceDisc,.skipDisc):active{transform:translateY(2px)}
-main :is(.mixKey,.postStamp,.sourceDisc,.skipDisc):focus-visible{outline:3px solid #2346bb;outline-offset:5px}
+main :is(.mixKey,.postStamp,.sourceDisc,.skipDisc,.mixDisc):hover{transform:translateY(-2px);filter:brightness(1.06)}
+main :is(.mixKey,.postStamp,.sourceDisc,.skipDisc,.mixDisc):active{transform:translateY(2px)}
+main :is(.mixKey,.postStamp,.sourceDisc,.skipDisc,.mixDisc):focus-visible{outline:3px solid #2346bb;outline-offset:5px}
 body[data-page=shelf] .library :is(button,button *,#selection h2,#selection p,.browse span,.wtitle){font-family:dm,sans-serif;letter-spacing:normal}
 .library #selection h2{line-height:1.15}
 .library #sleeves button span{overflow-wrap:anywhere}
@@ -491,8 +491,8 @@ body[data-page=shelf] .library :is(button,button *,#selection h2,#selection p,.b
 @media(max-width:650px){
  .library .categories button{padding:8px 3px;gap:3px}
  .library #randomPick{padding:9px 10px}
- .album :is(.sourceDisc,.skipDisc){font-size:14px;gap:5px;padding:6px 9px}
- .album :is(.sourceDisc,.skipDisc) img{width:23px;height:23px}
+ :is(.album,.mixShelf) :is(.sourceDisc,.skipDisc,.mixDisc){font-size:14px;gap:5px;padding:6px 9px}
+ :is(.album,.mixShelf) :is(.sourceDisc,.skipDisc,.mixDisc) img{width:23px;height:23px}
 }
 
 .mixActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;container-type:inline-size}
