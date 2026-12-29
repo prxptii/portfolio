@@ -208,12 +208,12 @@ header .brand{white-space:nowrap}
 .flip .discMark{transform:rotate(-45deg);top:21%;right:13%}
 
 /* Shared homepage button finishes. Keep sizing local to each control. */
-:is(.explore,.up,.shortcut,.primary,.btn,.key,.navKey,.save,.turn a,.petKeys button,.browse button,
-.categories button,.sites button,.speed a,#copyBadge,#copyMail,#randomPick,#addTrack,
+:is(.explore,.up,.shortcut,.primary,.btn,.key,.navKey:not(.entryWheel *),.browse button,
+.categories button,.sites button,#copyBadge,#copyMail,#randomPick,#addTrack,
 #sitePreview a,.essay a,.catalog ~ .line,#mixForm>a){
  color:#1d3883;border:1px solid #819ad2;border-radius:6px 12px 6px 12px;box-shadow:inset 0 0 0 2px #fff9,0 3px #8296c6,0 5px 4px #48558733;background:linear-gradient(#fff,#deebff 53%,#b5d4ff 54%,#d4e7ff);transition:.2s;
  text-decoration:none;font-family:pixel,monospace;font-weight:400;
- &:is(.up,.btn,.save,.shortcut:last-child,.turn a:last-child,.catalog ~ .line:nth-of-type(even),
+ &:is(.up,.btn,.shortcut:last-child,.catalog ~ .line:nth-of-type(even),
  [aria-pressed=true],#copyBadge,#copyMail,#randomPick,#mixForm>a){
  background:linear-gradient(white,#ffeaf4 53%,#ffbed6 54%,#ffdcec);border-color:#cd80a1;box-shadow:inset 0 0 0 2px #fff9,0 3px #c884a3,0 5px 4px #67486933
  }
@@ -221,11 +221,11 @@ header .brand{white-space:nowrap}
  &:focus-visible{outline:3px solid #3155ce;outline-offset:4px}
  &:disabled{opacity:.65}
 }
-main :is(.primary,.btn,.key,.save,.turn a,#sitePreview a,.essay a,#copyBadge,#addTrack,#mixForm>a,#randomPick){
+main :is(.primary,.btn,.key,#sitePreview a,.essay a,#copyBadge,#addTrack,#mixForm>a,#randomPick){
  display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
  gap:6px;padding:7px 12px;min-height:44px;max-width:100%;font-size:17px;line-height:1.2;
 }
-main :is(.primary,.btn,.key,.save,.turn a,#sitePreview a,.essay a,#randomPick) img{filter:none;width:22px;height:22px}
+main :is(.primary,.btn,.key,#sitePreview a,.essay a,#randomPick) img{filter:none;width:22px;height:22px}
 main #copyMail{padding:5px 7px;font-size:14px}
 main .album :is(.primary,.btn){margin:5px 5px 8px 0}
 main .catalog ~ .line{margin:14px 0;padding:12px 16px;font-size:20px}
@@ -233,20 +233,20 @@ main .catalog ~ .line small{font:15px pixel}
 main .categories{margin-bottom:8px}
 main .sites button{margin-bottom:7px}
 main .petKeys button[aria-pressed=true]{outline:2px solid #344eb3;outline-offset:3px}
-main :is(.primary,.btn,.key,.save,.turn a,#sitePreview a,.essay a,#randomPick,.catalog ~ .line):hover{transform:translateY(-3px)}
+main :is(.primary,.btn,.key,#sitePreview a,.essay a,#randomPick,.catalog ~ .line):hover{transform:translateY(-3px)}
 main #addTrack{margin:8px 0}
 @media(max-width:700px){
- main :is(.primary,.btn,.key,.save,.turn a,#sitePreview a,.essay a,#copyBadge,#addTrack,#mixForm>a,#randomPick){font-size:14px;padding:6px 8px;gap:4px}
+ main :is(.primary,.btn,.key,#sitePreview a,.essay a,#copyBadge,#addTrack,#mixForm>a,#randomPick){font-size:14px;padding:6px 8px;gap:4px}
  main .album :is(.primary,.btn){margin-right:2px}
  main .album :is(.primary,.btn) img{width:17px;height:17px}
 }
 footer .up{padding:6px 9px} .explore img,footer .up img{filter:none}
 
 /* Keep button labels consistent, including the Explore menu and player. */
-body :is(nav a,button,button *, .launcher a,.shortcut,.primary,.btn,.key,.save,.speed a,.turn a,#sitePreview a,.essay a,.catalog ~ .line,.catalog ~ .line small,#mixForm>a,#take){
+body :is(nav a,button,button *, .launcher a,.shortcut,.primary,.btn,.key,.save,.speed a,#sitePreview a,.essay a,.catalog ~ .line,.catalog ~ .line small,#mixForm>a,#take){
  font-family:pixel,monospace;
 }
-main :is(.primary,.btn,.key,.save,.turn a,#sitePreview a,.essay a,#copyBadge,#addTrack,#mixForm>a,#randomPick){
+main :is(.primary,.btn,.key,#sitePreview a,.essay a,#copyBadge,#addTrack,#mixForm>a,#randomPick){
  font-size:clamp(13px,1.25vw,15px);
 }
 @media(max-width:600px){.petKeys button,.categories button{font-size:12px}}
@@ -320,3 +320,57 @@ body[data-theme="3"] .sky svg{filter:sepia(.16) saturate(.9) brightness(1.04)}
 .themeSwitch[data-auto]{position:relative}
 .themeSwitch[data-auto="true"]::after{content:"A";position:absolute;bottom:-4px;right:-3px;border-radius:4px;background:#294ba2;color:white;font:11px/13px pixel;width:13px}
 @media(max-width:700px){main .catalog ~ .line > small{flex-basis:100%}}
+
+/* Cherry enamel rocker and numbered soft keys */
+.pocketPhone .entryWheel{background:#bd525a;border-radius:28px;padding:3px;box-shadow:inset 0 2px 4px #923441,0 1px #ffe2db}
+.entryWheel #frameNo{font:clamp(10px,3vw,14px) pixel;background:none;box-shadow:none;color:#fff}
+.entryWheel .navKey,.entryKeys button{border:1px solid #aa454f;background:linear-gradient(#fffaf3,#ffc4ba 72%,#ffa29d);box-shadow:inset 0 2px white,0 3px #b84c55}
+.entryWheel .navKey:first-child{border-radius:25px 8px 8px 25px}
+.entryWheel .navKey:last-child{border-radius:8px 25px 25px 8px}
+.pocketPhone .entryKeys button{border-radius:11px 11px 18px 18px}
+.pocketPhone button:hover{filter:brightness(1.06)}
+.pocketPhone button:active,.pocketPhone .entryKeys [aria-pressed=true]{background:#fff1e6;box-shadow:inset 0 3px 6px #d87878;transform:translateY(2px)}
+/* Pocket pet candy buttons */
+.pocketPet .petKeys button{--gum:#a0e9ca;--rim:#519b88;color:#30305a;padding:0;width:clamp(57px,26%,76px);background:radial-gradient(ellipse at 36% 15%,white,transparent 45%),var(--gum);border:1px solid var(--rim);box-shadow:inset 0 2px 2px white,0 5px var(--rim),0 7px 4px #50304c55}
+.petKeys button:nth-child(2){--gum:#ffcc80;--rim:#c47b56;translate:0 7px}
+.petKeys button:last-child{--gum:#cebaff;--rim:#8872be}
+main .petKeys button[aria-pressed=true],.petKeys button:active{outline:none;box-shadow:inset 0 3px 5px var(--rim),0 0 0 3px white,0 0 0 5px var(--rim);transform:translateY(3px)}
+.petKeys button:hover img{transform:rotate(-12deg)}
+main .petKeys button:focus-visible{outline:3px solid #2846ae;outline-offset:6px}
+/* Paper flags */
+.turn{align-items:center}
+body .notebook .turn a[href]{padding:10px 13px;background:#bce3ef;clip-path:polygon(0 50%,14% 0,100% 0,94% 50%,100% 100%,14% 100%);font:bold 17px hand;color:#36345c;rotate:-3deg}
+body .notebook .turn a[href]:last-child{background:#ffc7d8;clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%,6% 50%);rotate:3deg}
+body .notebook .turn a[href]:is(:hover,:focus-visible){text-decoration:underline;filter:saturate(2)}
+.handset .save{display:inline-flex;align-items:center;gap:4px;justify-content:center;min-height:40px}
+@media(max-width:900px){
+ .mailroom{grid-template-columns:minmax(106px,36%) minmax(0,1fr);gap:12px 3%;padding-inline:0}
+ .writer{display:contents}
+ .writer>:not(form){grid-column:1/-1;margin:0;max-width:none}
+ .mailroom .handset{grid-column:1;grid-row:4;transform:none;padding:10px 6px;border-radius:24px;max-width:225px}
+ .mailroom .draft{grid-column:2;grid-row:4;min-width:0}
+ .receiver{width:40%;height:5px;margin-bottom:6px}
+ .phoneScreen{padding:6px 2px;border-width:4px;border-radius:12px}
+ .phoneScreen .portrait{width:56%;max-width:73px}
+ .phoneScreen h2{font-size:22px;margin:4px 0}
+ .signal{justify-content:center;font-size:11px;letter-spacing:0}
+ .signal span,.phoneScreen small,.speed small,.dangling{display:none}
+ .handset .hinge{margin:10px -7px;height:13px}
+ .dialtitle{font-size:11px}
+ .speed{gap:6px;margin:6px 0 10px}
+ .handset .speed a{font:12px pixel;padding:5px 0;border-radius:9px;min-height:44px}
+ .speed img{width:21px;height:21px}
+ .handset .save{font-size:12px;padding:4px;width:100%;margin:0}
+ .draftRow,.send{margin-inline:8px;gap:5px;flex-wrap:wrap;padding:6px 0}
+ .draftRow a{overflow-wrap:anywhere;font-size:12px}
+ .draftRow input{min-width:0;width:100%;flex:auto;font-size:16px}
+ .draft textarea{padding:10px;font-size:18px;width:100%}
+ .draft .wtitle{font-size:14px;padding:7px;letter-spacing:0}
+ .send{margin-bottom:4px}
+}
+@media(max-width:490px){
+ .handset .speed{grid-template-columns:1fr}
+ .handset .speed a{display:flex;align-items:center;justify-content:center;gap:3px}
+ .speed img{margin:0;width:16px;height:16px}
+ .handset .save img{display:none}
+}
