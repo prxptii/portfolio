@@ -208,13 +208,13 @@ header .brand{white-space:nowrap}
 .flip .discMark{transform:rotate(-45deg);top:21%;right:13%}
 
 /* Shared homepage button finishes. Keep sizing local to each control. */
-:is(.explore,.up,.shortcut,.primary,.btn,.key,.navKey:not(.entryWheel *),.browse button,
-.categories button,.sites button,#copyBadge,#copyMail,#randomPick,#addTrack,
+:is(.explore,.shortcut,.primary,.btn,.key,.navKey:not(.entryWheel *),.browse button,
+.categories button,.sites button,#copyBadge,#randomPick,#addTrack,
 #sitePreview a,.essay a,.catalog ~ .line,#mixForm>a){
  color:#1d3883;border:1px solid #819ad2;border-radius:6px 12px 6px 12px;box-shadow:inset 0 0 0 2px #fff9,0 3px #8296c6,0 5px 4px #48558733;background:linear-gradient(#fff,#deebff 53%,#b5d4ff 54%,#d4e7ff);transition:.2s;
  text-decoration:none;font-family:pixel,monospace;font-weight:400;
- &:is(.up,.btn,.shortcut:last-child,.catalog ~ .line:nth-of-type(even),
- [aria-pressed=true],#copyBadge,#copyMail,#randomPick,#mixForm>a){
+ &:is(.btn,.shortcut:last-child,.catalog ~ .line:nth-of-type(even),
+ [aria-pressed=true],#copyBadge,#randomPick,#mixForm>a){
  background:linear-gradient(white,#ffeaf4 53%,#ffbed6 54%,#ffdcec);border-color:#cd80a1;box-shadow:inset 0 0 0 2px #fff9,0 3px #c884a3,0 5px 4px #67486933
  }
  &:enabled:active, &:any-link:active{transform:translateY(3px)}
@@ -373,4 +373,34 @@ body .notebook .turn a[href]:is(:hover,:focus-visible){text-decoration:underline
  .handset .speed a{display:flex;align-items:center;justify-content:center;gap:3px}
  .speed img{margin:0;width:16px;height:16px}
  .handset .save img{display:none}
+}
+
+/* CD player status strip */
+footer{gap:clamp(6px,1.4vw,18px);padding:8px 12px;background:linear-gradient(#fff,#edf3ff 55%,#dde7fa);border:1px solid #91a9d7;box-shadow:inset 0 0 0 2px #fff9,0 3px #829ac6,0 6px 12px #20326d26;border-radius:26px}
+footer .miniLogo{display:flex;align-items:center;gap:6px;font:24px pixel;letter-spacing:-1px}
+.miniLogo img{width:32px}
+footer .motto{font:14px dm}
+footer #count{background:#233967;color:#cef6ff;border:1px solid #516891;border-radius:7px;box-shadow:inset 0 2px 4px #091934,0 1px white;padding:6px 9px;white-space:nowrap}
+footer .up{background:linear-gradient(#fff,#f6f9ff 47%,#d7e2f8);border:1px solid #93a7cf;box-shadow:0 2px #879ac1,inset 0 0 0 2px #fff9;border-radius:24px;padding:4px 5px 4px 12px;min-height:40px;white-space:nowrap}
+footer #count[hidden]+.up{margin-left:auto}
+footer .up img{width:28px;padding:5px;border-radius:50%;background:#ffcee0;box-shadow:inset -1px 0 3px #cc7799}
+footer .up:hover img{background:#ffec98}
+/* Mail composer toolbar */
+.draft .send{margin:0;padding:10px 14px;background:#edf3ff;border-top:1px solid #c4d4f5;border-radius:0 0 14px 14px;gap:8px}
+.draft .send button,main .draft #copyMail{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:7px;box-shadow:inset 0 1px #fffb,0 2px #1b3993;border:1px solid #2145ad;color:white;background:linear-gradient(#628aff,#3155d7);padding:8px 12px;font:15px pixel;min-height:40px}
+main .draft #copyMail{color:#234599;background:linear-gradient(#fff,#e3edff);box-shadow:0 1px #a8bfeb;border-color:#92ade1;min-height:34px;padding:4px 9px;font-size:14px}
+#copyMail:before{content:"";width:8px;height:10px;border:1px solid;border-radius:2px;box-shadow:-3px -3px white,-4px -4px currentColor;background:white;margin:3px 1px 0 4px}
+.draft button:hover{filter:brightness(.95)}
+footer .up:active,.draft button:active{translate:0 2px}
+footer .up:focus-visible,.draft button:focus-visible{outline:3px solid #2846ae;outline-offset:3px}
+@media(max-width:760px){footer .motto{display:none}}
+@media(max-width:490px){
+ footer{padding:6px;gap:5px}
+ footer .miniLogo{font-size:0;gap:0}
+ footer #count{font-size:12px;padding:6px}
+ footer .up{font-size:12px;padding-left:7px}
+ .draft .send{padding:8px;justify-content:center}
+ .draft .send button{width:100%;font-size:13px;padding-inline:3px}
+ .draftRow:has(#copyMail){display:grid;grid-template-columns:1fr auto}
+ .draftRow a{grid-area:2/1/3/3}
 }

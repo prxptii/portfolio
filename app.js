@@ -249,7 +249,7 @@ if($('.post')){
 // Keep the launcher in the header. The footer returns to the top.
 $('.directory').remove()
 const visitCounter=$('#count')
-$('footer').innerHTML='<a href="/" class="miniLogo">NIX³</a><span class="motto">Made on the internet. Made to be kept.</span><span id="count"></span><button class="up">Back to top '+icon('arrow-right')+'</button>'
+$('footer').innerHTML='<a href="/" class="miniLogo" aria-label="NIX³ home"><img src="/favicon.svg?v=disc" alt="">NIX³</a><span class="motto">Made on the internet. Made to be kept.</span><span id="count"></span><button class="up">Back to top '+icon('arrow-right')+'</button>'
 $('#count').replaceWith(visitCounter)
 $('.up').onclick=()=>{window.scrollTo(0,0);$('.logo').focus({preventScroll:true})}
 if(section==='contact'){
@@ -266,10 +266,10 @@ if(section==='contact'){
  <p>Have a role in mind, a project to build together, or a really good flip phone recommendation?</p>
  <form class="draft">
  <div class="wtitle">${icon('envelope')} New message</div>
- <div class="draftRow">To <a href="mailto:${email}">${email}</a><button id="copyMail" type="button">Copy</button></div>
- <label class="draftRow">Subject<input id="subject" placeholder="What’s on your mind?" maxlength="98"></label>
+ <div class="draftRow">To <a href="mailto:${email}">${email}</a><button id="copyMail" aria-live="polite" type="button">Copy</button></div>
+ <label class="draftRow">Subject<input id="subject" placeholder="Topic…" maxlength="98"></label>
  <textarea aria-label="Your message" maxlength="720" rows="4" placeholder="Hey Prapti,"></textarea>
- <div class="send"><button class="primary">Open email app ${icon('arrow-up-right')}</button><small>Review and send there.</small></div>
+ <div class="send"><button class="mailLaunch">Open email app ${icon('arrow-up-right')}</button><small>Review and send there.</small></div>
  </form></div>
  <div class="handset"><div class="receiver"></div><div class="phoneScreen"><div class="signal">NIX MOBILE <span>INDIA</span></div>
  <img class="portrait" src="/panda.svg" alt="">
