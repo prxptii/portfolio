@@ -123,9 +123,9 @@ if(section==='home'){
  $('.caption').textContent='press play for radio ♡'
  $('.hero').after(make('div','ticker','<strong>✦ ON AIR</strong><a href="/journal/1">Read “Keep a copy” ↗</a><a href="/passport">☆ Collect stamps</a><a href="/burn">◎ Send a mix</a>'))
  $('.row h2').innerHTML='<span>✷</span> Featured releases'
- $('.extras').innerHTML='<div class="notes">'+tag('Open tabs','journal')+'<a href="/journal/2">02　 My first computer ↗</a><a href="/journal/3">03　 Things I keep looking up ↗</a></div>'+pass('radio','Nix radio','Listening pass','03','headphone')+pass('shelf','My shelf','Library pass','04','books')
+ $('.extras').innerHTML='<div class="notes">'+tag('Open tabs','journal')+'<a href="/journal/2">02　 My first computer ↗</a><a href="/journal/3">03　 Things I keep looking up ↗</a></div>'+pass('radio','Radio','Listening pass','03','headphone')+pass('shelf','My shelf','Library pass','04','books')
  function pass(url,title,use,no,picture){
- return `<a class="admit ${url}" href="/${url}" aria-label="${title}"><div class="stock"><div class="face"><div class="venue"><i>NIX³</i> ${use}</div><strong>${title}</strong><small>ADMIT ONE</small></div><div class="stub">${icon(picture)}<small>No. ${no}</small></div></div></a>`
+ return `<a class="admit ${url}" href="/${url}" aria-label="${title}"><div class="stock"><div class="face"><div class="venue">${use}</div><strong>${title}</strong><small>ADMIT ONE</small></div><div class="stub">${icon(picture)}<small>No. ${no}</small></div></div></a>`
  }
 }
 const drawings=[
