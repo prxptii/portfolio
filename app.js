@@ -249,7 +249,7 @@ if($('.post')){
 // Keep the launcher in the header. The footer returns to the top.
 $('.directory').remove()
 const visitCounter=$('#count')
-$('footer').innerHTML='<a href="/" class="miniLogo" aria-label="NIX³ home"><img src="/favicon.svg?v=disc" alt="">NIX³</a><span class="motto">Made on the internet. Made to be kept.</span><span id="count"></span><button class="up">Back to top '+icon('arrow-right')+'</button>'
+$('footer').innerHTML='<a href="/" class="miniLogo" aria-label="NIX³ home">NIX³</a><span class="motto">Made on the internet. Made to be kept.</span><span id="count"></span><button class="up">Back to top '+icon('arrow-right')+'</button>'
 $('#count').replaceWith(visitCounter)
 $('.up').onclick=()=>{window.scrollTo(0,0);$('.logo').focus({preventScroll:true})}
 if(section==='contact'){
@@ -271,13 +271,20 @@ if(section==='contact'){
  <textarea aria-label="Your message" maxlength="720" rows="4" placeholder="Hey Prapti,"></textarea>
  <div class="send"><button class="mailLaunch">Open email app ${icon('arrow-up-right')}</button><small>Review and send there.</small></div>
  </form></div>
- <div class="handset"><div class="receiver"></div><div class="phoneScreen"><div class="signal">NIX MOBILE <span>INDIA</span></div>
- <img class="portrait" src="/panda.svg" alt="">
- <h2>Prapti</h2><small>Software developer & creative coder</small></div>
- <div class="hinge"></div><div class="dialtitle">SPEED DIAL</div>
- <div class="speed">${links.map(([im,label,href],i)=>`<a href="${href}"><small>0${i+1}</small>${icon(im)}${label}</a>`).join('')}</div>
+ <div class="dual">
+ <div class="shell"><div class="lcd profileLCD">
+ <div class="dsStatus"><time id="indiaTime"></time><i aria-hidden="true"></i></div>
+ ${icon('panda')}<strong>Prapti</strong><small>India</small></div>
+ <div class="dsTrim" aria-hidden="true"><i></i>NIX³</div></div>
+ <div class="joint" aria-hidden="true"></div>
+ <div class="shell"><div class="lcd menuLCD">
+ ${links.map(([im,label,href])=>`<a href="${href}">${icon(im)}${label}</a>`).join('')}
  <a class="save" download="Prapti.vcf" href="data:text/vcard;charset=utf-8,${encodeURIComponent(['BEGIN:VCARD','VERSION:3.0','N:;Prapti;;;','FN:Prapti','EMAIL:'+email,'URL:https://prapti.tech','END:VCARD',''].join('\r\n'))}">${icon('arrow-down-to-line')} Save contact</a>
- <img class="dangling" src="/cherries.svg" alt=""></div></section>`
+ </div><div class="dsTrim" aria-hidden="true"><b></b><b></b><b></b><b></b></div></div></div></section>`
+ const indiaClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})
+ const updateClock=()=>$('#indiaTime').textContent=indiaClock.format(new Date())
+ updateClock()
+ setInterval(updateClock,30000)
  $('#copyMail').onclick=async e=>{
  const btn=e.currentTarget
  try{await navigator.clipboard.writeText(email);btn.textContent='Copied!'}catch{const range=document.createRange();range.selectNodeContents($('.draftRow a'));getSelection().removeAllRanges();getSelection().addRange(range);btn.textContent='Selected'}

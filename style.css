@@ -374,7 +374,6 @@ body .notebook .turn a[href]:is(:hover,:focus-visible){text-decoration:underline
 /* CD player status strip */
 footer{gap:clamp(6px,1.4vw,18px);padding:8px 12px;background:linear-gradient(#fff,#edf3ff 55%,#dde7fa);border:1px solid #91a9d7;box-shadow:inset 0 0 0 2px #fff9,0 3px #829ac6,0 6px 12px #20326d26;border-radius:26px}
 footer .miniLogo{display:flex;align-items:center;gap:6px;font:24px pixel;letter-spacing:-1px}
-.miniLogo img{width:32px}
 footer .motto{font:14px dm}
 footer #count{background:#233967;color:#cef6ff;border:1px solid #516891;border-radius:7px;box-shadow:inset 0 2px 4px #091934,0 1px white;padding:6px 9px;white-space:nowrap}
 footer .up{background:linear-gradient(#fff,#f6f9ff 47%,#d7e2f8);border:1px solid #93a7cf;box-shadow:0 2px #879ac1,inset 0 0 0 2px #fff9;border-radius:24px;padding:4px 5px 4px 12px;min-height:40px;white-space:nowrap}
@@ -392,7 +391,7 @@ footer .up:focus-visible,.draft button:focus-visible{outline:3px solid #2846ae;o
 @media(max-width:760px){footer .motto{display:none}}
 @media(max-width:490px){
  footer{padding:6px;gap:5px}
- footer .miniLogo{font-size:0;gap:0}
+ footer .miniLogo{font-size:18px}
  footer #count{font-size:12px;padding:6px}
  footer .up{font-size:12px;padding-left:7px}
  .draft .send{padding:8px;justify-content:center}
@@ -401,17 +400,39 @@ footer .up:focus-visible,.draft button:focus-visible{outline:3px solid #2846ae;o
  .draftRow a{grid-area:2/1/3/3}
 }
 
-/* Open the handset sideways above the composer on narrow screens. */
-@media(max-width:700px){
+/* Twin-screen contact console */
+.mailroom{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%}
+.dual{display:grid;grid-template-columns:40fr 3fr 57fr;width:100%;max-width:520px;margin:auto;container-type:inline-size;filter:drop-shadow(0 10px 9px #29396930)}
+.shell{padding:clamp(5px,2cqw,12px);padding-bottom:0;border-radius:6cqw 2cqw 2cqw 6cqw;border:1px solid #899cc5;background:linear-gradient(135deg,#d2e7ff,#fff 34%,#e9effe 70%,#b6c9ee);box-shadow:inset 0 0 0 3px #ffffff90,0 4px #91a4ca;display:grid;grid-template-rows:1fr auto;min-width:0}
+.shell:last-child{border-radius:2cqw 6cqw 6cqw 2cqw}
+.joint{margin:3cqw -1px;background:linear-gradient(#586181 10%,transparent 10% 88%,#586181 88%),linear-gradient(90deg,#91a4ca,white,#8795ba);border-radius:3px}
+.lcd{border:clamp(3px,1.25cqw,7px) solid #303651;box-shadow:0 0 0 1px #8690ae, inset 0 2px 4px #14244740;border-radius:3cqw;color:#22386b;font:clamp(11px,3.3cqw,17px) pixel}
+.profileLCD{display:flex;align-items:center;justify-content:center;position:relative;padding-top:16px;flex-direction:column;background:repeating-linear-gradient(#ffffff15 0 1px,transparent 1px 3px),linear-gradient(#96ccff,#f8faff 65%,#ffcfe1)}
+.dsStatus{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1cqw 2cqw;background:#ffffff73;border-radius:2cqw 2cqw 0 0}
+.dsStatus time{font:inherit}
+.dsStatus i{width:15px;height:8px;border:1px solid;border-radius:2px;background:repeating-linear-gradient(90deg,#498490 0 3px,white 3px 4px)}
+.dual .profileLCD img{width:19cqw;height:19cqw;filter:drop-shadow(0 3px white)}
+.profileLCD strong{font:6cqw pop}
+.profileLCD small{font:inherit}
+.menuLCD{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:linear-gradient(#dee9ff,#fff6fb);gap:1.4cqw;padding:1.6cqw}
+.menuLCD a{display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid #b1bee0;border-radius:2cqw;color:#253b79;background:linear-gradient(white,#f2f7ff);box-shadow:0 2px #9daed2;min-height:44px;padding:1cqw 0;font:inherit}
+.dual .menuLCD a:not(.save) img{width:8cqw;height:8cqw}
+.menuLCD .save{grid-column:1/-1;flex-direction:row;gap:1cqw;margin:0;background:linear-gradient(white,#ffdaeb);min-height:36px}
+.menuLCD .save img{width:4cqw}
+.menuLCD a:is(:hover,:focus-visible){outline:2px solid #3765cc;background:#fff8bc}
+.menuLCD a:active{translate:0 2px}
+.dsTrim{height:8cqw;display:flex;justify-content:center;gap:1.4cqw;align-items:center;font:4cqw pixel;color:#495988}
+.dsTrim i{width:5cqw;height:5cqw;background:#46597e;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.dsTrim b{width:3.5cqw;height:3.5cqw;background:#ff9ebd;border-radius:50%;box-shadow:inset 0 1px white,0 1px 2px #596085}
+.dsTrim b:nth-child(2){background:#ffda79}
+.dsTrim b:nth-child(3){background:#85e3ca}
+.dsTrim b:last-child{background:#9abaff}
+body[data-page=contact] .draft,body[data-page=contact] .draft *{font-family:Tahoma,Verdana,Arial,sans-serif!important;letter-spacing:normal}
+.draft .wtitle{font-weight:bold}
+.draft textarea,.draft input{font-size:16px}
+@media(max-width:900px){
  .mailroom{grid-template-columns:minmax(0,1fr);gap:10px}
- .mailroom .handset{display:grid;grid-template-columns:33% 9px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:6px 6px;width:100%;max-width:460px;margin:6px auto 20px;padding:10px}
- .handset .receiver,.handset .dialtitle{display:none}
- .handset .phoneScreen{grid-area:1/1/4/2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
- .handset .portrait{width:78%;max-width:80px}
- .handset .hinge{grid-area:1/2/4/3;height:auto;margin:-9px 0;background:linear-gradient(90deg,#9ea0b4,white,#c9cce2,#8f95b1)}
- .handset .speed{grid-area:1/3/3/4;margin:0;gap:8px 5px;grid-template-columns:repeat(2,minmax(0,1fr))}
- .handset .speed a{font-size:clamp(12px,3.3vw,15px);padding:6px 0}
- .handset .save{grid-area:3/3;width:100%;margin:3px 0 2px;font-size:14px}
+ .mailroom .dual{grid-area:4/1;margin:6px auto 20px}
  .mailroom .draft{grid-area:5/1;width:100%}
  .draftRow input{flex:1;min-width:0}
  .draftRow,.draft .send{padding:10px 4px}
